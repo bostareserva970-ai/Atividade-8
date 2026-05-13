@@ -1,0 +1,121 @@
+#mercado do Alex
+
+#um programa para cadastrar clientes e mostrar promoções do mercado do Alex
+print("Bem-vindo ao mercado do Alex!")
+print("Para prosseguir, por favor, faça seu cadastro ou login.")
+while True:
+    resposta = input("Deseja fazer login? (sim/não): ").strip().lower()
+    if resposta.startswith("s"):  # sim
+        nome = input("Digite seu nome para entrar: ").strip()
+        sobrenome = ""  # sobrenome desconhecido no login, pode ser vazio
+        senha = input("Digite sua senha para entrar: ").strip()
+        cpf = input("Digite seu CPF: ").strip()
+        gmail = input("Digite seu Gmail: ").strip()
+        print("Login realizado com sucesso!")
+        break
+    elif resposta.startswith("n"):  # não -> cadastro
+        print("Faça seu cadastro para entrar no mercado do Alex!")
+        nome = input("Digite seu nome: ").strip()
+        sobrenome = input("Digite seu sobrenome: ").strip()
+        senha = input("Digite sua senha: ").strip()
+        cpf = input("Digite seu CPF: ").strip()
+        gmail = input("Digite seu Gmail: ").strip()
+        print("Cadastro realizado com sucesso!")
+        print("Login realizado com sucesso!")
+        break
+    else:
+        print("Resposta não reconhecida. Digite 'sim' ou 'não'.")
+
+# Mensagem final e promoções
+nome_exibicao = nome + (" " + sobrenome if sobrenome else "")
+print(f"Agora você está cadastrado!!!, {nome_exibicao}! Seja bem-vindo ao mercado!")
+
+# Definição dos produtos (número -> (nome, preco))
+produtos_dict = {
+    1: ("snacks", 6.99),
+    2: ("doritos", 7.90),
+    3: ("cocacola", 9.00),
+    4: ("Fanta", 7.50),
+    5: ("feijão", 8.00),
+    6: ("papel", 10.00),
+    7: ("suco", 5.00),
+    8: ("arroz", 6.00),
+    9: ("sabonete", 5.00),
+}
+
+print("\nProdutos disponíveis:")
+for num, (nome_prod, preco) in produtos_dict.items():
+    print(f"{num} - {nome_prod} {preco:.2f}R$")
+
+# Seleção de produto com validação
+while True:
+    escolha_raw = input("Digite o número do produto que deseja comprar (ou '0' para sair): ").strip()
+    if escolha_raw == "0":
+        print("Nenhuma compra realizada. Obrigado por visitar o mercado do Alex!")
+        exit(0)
+    try:
+        escolha = int(escolha_raw)
+    except ValueError:
+        print("Entrada inválida. Digite o número do produto.")
+        continue
+    if escolha in produtos_dict:
+        nome_produto, valor = produtos_dict[escolha]
+        print(f"Você selecionou: {nome_produto} — Preço: {valor:.2f}R$")
+        break
+    else:
+        print("Produto não encontrado. Escolha um número válido da lista.")
+
+# Pergunta sobre compra e escolha de forma de pagamento
+while True:
+    resposta_compra = input("Deseja confirmar a compra? (sim/não): ").strip().lower()
+    if resposta_compra.startswith("s"):
+        # Exibir resumo da compra
+        print("\n--- Resumo da Compra ---")
+        print(f"Cliente: {nome_exibicao}")
+        print(f"Produto: {nome_produto}")
+        print(f"Total: {valor:.2f}R$")
+        print("Qual será a forma de pagamento?")
+        print("1 - crédito")
+        print("2 - débito")
+        print("3 - pix")
+
+        # Perguntar e validar método de pagamento
+        while True:
+            metodo = input("Escolha a forma de pagamento (1/2/3): ").strip()
+            if metodo in ("1", "2", "3"):
+                tipos = {"1": "Crédito", "2": "Débito", "3": "PIX"}
+                print(f"Pagamento escolhido: {tipos[metodo]}")
+                # pergunta sobre cupom de desconto
+                resposta_cupom = input("Digite 'sim' para cupom ou 'não' para finalizar: ").strip().lower()
+                if resposta_cupom.startswith("s"):
+                    print("Cupom de desconto aplicado! Você ganhou 10% de desconto!")
+                    valor_com_desconto = valor * 0.9
+                    print(f"Valor com desconto: {valor_com_desconto:.2f}R$")
+                else:
+                    print(f"Valor total: {valor:.2f}R$")
+                print("Compra finalizada. Obrigado por comprar no mercado do Alex!")
+                break  # sai do loop de pagamento
+            else:
+                print("Opção inválida. Digite 1, 2 ou 3.")
+        break  # sai do loop de confirmação de compra
+    elif resposta_compra.startswith("n"):
+        print("Tudo bem. Compra cancelada. Obrigado por visitar o mercado do Alex!")
+        break
+    else:
+        # Mostra carrinho 
+        print("\n--- Carrinho de Compras ---")
+        print(f"Produto: {nome_produto} — Preço: {valor:.2f}R$")
+        print("Resposta não reconhecida. Digite 'sim' ou 'não'.")
+        #Relatório de compras
+        print("\n--- Relatório de Compras ---")
+        print(f"Cliente: {nome_exibicao}")
+        print(f"Produto: {nome_produto}")
+        print(f"Valor: {valor:.2f}R$")
+        print("Obrigado por visitar o mercado do Alex!")
+        #gerar nota fiscal
+        print("\n--- Cupom Fiscal ---")
+        print(f"Cliente: {nome_exibicao}")
+        print(f"Produto: {nome_produto}")
+        print(f"Valor: {valor:.2f}R$")
+        print("Obrigado por visitar o mercado do Alex!")
+
